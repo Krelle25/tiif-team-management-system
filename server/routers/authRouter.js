@@ -2,6 +2,7 @@ import { Router } from 'express';
 import pool from '../config/postgresql.js';
 import { comparePassword, hashPassword } from '../util/passwordUtil.js';
 import { compare } from 'bcrypt';
+import { isAuthenticated } from '../middleware/authMiddleware.js';
 
 const router = Router();
 
@@ -128,7 +129,7 @@ router.post("/login", async (req, res) => {
 });
 
 // LOGOUT
-router.post("/logout", (req, res) => {
+router.post("/logout", isAuthenticated, (req, res) => {
     req.session.destroy((error) => {
         if (error) {
             return res.status(500).json({
@@ -143,12 +144,7 @@ router.post("/logout", (req, res) => {
 });
 
 // CURRENT USER
-router.get("/me", (req, res) => {
-    if (!req.session.user) {
-        return res.status(401).json({
-            message: "Not logged in"
-        });
-    }
+router.get("/me", isAuthenticated, (req, res) => {
     res.json({ user: req.session.user });
 });
 

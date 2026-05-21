@@ -1,5 +1,5 @@
 <script>
-	import { login, signup } from '../util/fetchApi.js';
+	import { login, signup } from '../util/api/authApi.js';
 	import { currentUser } from '../stores/authStore.js';
 	import toast from 'svelte-5-french-toast';
 

@@ -1,3 +1,4 @@
+DROP TABLE IF EXISTS match_lineup;
 DROP TABLE IF EXISTS comments;
 DROP TABLE IF EXISTS posts;
 DROP TABLE IF EXISTS event_attendance;
@@ -46,4 +47,14 @@ CREATE TABLE comments (
     user_id INTEGER REFERENCES users(id) ON DELETE SET NULL,
     content TEXT NOT NULL,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE match_lineup (
+    id SERIAL PRIMARY KEY,
+    event_id INTEGER REFERENCES events(id) ON DELETE CASCADE,
+    user_id INTEGER REFERENCES users(id) ON DELETE CASCADE,
+    position TEXT NOT NULL,
+    squad_role TEXT NOT NULL CHECK (squad_role IN ('starter', 'substitute')),
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    UNIQUE(event_id, user_id)
 );

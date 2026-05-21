@@ -1,9 +1,8 @@
 <script>
-    import { logout } from "../util/fetchApi.js";
+    import { logout } from "../util/api/authApi.js";
+    import { navigate } from "svelte-routing";
     import { currentUser } from "../stores/authStore.js";
     import toast from 'svelte-5-french-toast';
-
-    let { navigate } = $props();
 
     async function handleLogout() {
         try {
@@ -34,7 +33,8 @@
     </div>
 
     <div class="user">
-        <span>{$currentUser.username} ({$currentUser.role})</span>
+        <span>{$currentUser.username}</span>
+        <button onclick={() => navigate("/profile")}>Profile</button>
         <button onclick={handleLogout}>Logout</button>
     </div>
 </nav>

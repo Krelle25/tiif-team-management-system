@@ -1,11 +1,9 @@
 <script>
     import { onMount } from "svelte";
     import Navbar from "../components/Navbar.svelte";
-    import { attendEvent, createEvent, getEvents } from '../util/fetchApi.js'
+    import { getEvents, createEvent, attendEvent, updateEvent, deleteEvent } from '../util/api/eventApi.js';
     import { currentUser } from "../stores/authStore.js";
     import toast from 'svelte-5-french-toast';
-
-    let { navigate } = $props();
 
     let events = $state([]);
 
@@ -13,8 +11,7 @@
         try {
             events = await getEvents();
         } catch (error) {
-            console.log(error);
-            events = [];
+            toast.error(error.message || "Could not load events")
         }
     });
 
@@ -22,6 +19,12 @@
     let description = $state('');
     let type = $state('training');
     let eventDate = $state('');
+    
+    let editingEventId = $state(null);
+    let editTitle = $state('');
+    let editDescription = $state('');
+    let editType = $state('training');
+    let editEventDate = $state('');
 
     // creates event
     async function handleCreateEvent(event) {
@@ -59,9 +62,45 @@
         }
     }
 
+    // pre-fills the edit form with existing event data
+    function startEdit(event) {
+        editingEventId = event.id;
+        editTitle = event.title;
+        editDescription = event.description;
+        editType = event.type;
+        editEventDate = event.event_date.slice(0,16);
+    }
+
+    async function handleUpdateEvent(event) {
+        event.preventDefault();
+
+        try {
+            const updatedEvent = await updateEvent(editingEventId, {
+                title: editTitle,
+                description: editDescription,
+                type: editType,
+                eventDate: editEventDate
+            });
+
+            events = events.map((event) => event.id === editingEventId ? updatedEvent : event);
+
+            editingEventId = null;
+
+            toast.success("Event updated");
+        } catch (error) {
+            console.log(error.message || "Could not update event");
+        }
+    }
+
+    async function handleDeleteEvent (eventId) {
+        await deleteEvent(eventId);
+        events = events.filter((event) => event.id !== eventId);
+        toast.success("Event deleted");
+    }
+
 </script>
 
-<Navbar {navigate} />
+<Navbar />
 
 <h1>Events</h1>
 
@@ -76,24 +115,67 @@
 
             <p>
                 {event.type} -
-                    {new Date(event.event_date).toLocaleString('da-DK', {
-                        weekday: 'long',
-                        day: 'numeric',
-                        month: 'long',
-                        hour: '2-digit',
-                        minute: '2-digit'
-                    })
-                }
+                {new Date(event.event_date).toLocaleString('da-DK', {
+                    weekday: 'long',
+                    day: 'numeric',
+                    month: 'long',
+                    hour: '2-digit',
+                    minute: '2-digit'
+                })};
             </p>
+
             <button onclick={() => handleAttend(event.id)}>Attend</button>
+
             <p>{event.attendee_count} attending</p>
+
+            {#if $currentUser.role === 'admin' || $currentUser.role === 'coach'}
+                <button onclick={() => startEdit(event)}>Edit</button>
+                <button onclick={() => handleDeleteEvent(event.id)}>Delete</button>
+            {/if}
+
+            {#if editingEventId === event.id}
+                <form onsubmit={handleUpdateEvent}>
+                    <label for={"edit-title-" + event.id}>Title</label>
+                    <input
+                        id={"edit-title-" + event.id}
+                        type="text"
+                        bind:value={editTitle}
+                        required
+                    />
+
+                    <label for={"edit-description-" + event.id}>Description</label>
+                    <input
+                        id={"edit-description-" + event.id}
+                        type="text"
+                        bind:value={editDescription}
+                        required
+                    />
+
+                    <label for={"edit-type-" + event.id}>Type</label>
+                    <select id={"edit-type-" + event.id} bind:value={editType} required>
+                        <option value="training">Training</option>
+                        <option value="match">Match</option>
+                    </select>
+
+                    <label for={"edit-date-" + event.id}>Date and time</label>
+                    <input
+                        id={"edit-date-" + event.id}
+                        type="datetime-local"
+                        bind:value={editEventDate}
+                        required
+                    />
+
+                    <button type="submit">Save changes</button>
+                    <button type="button" onclick={() => editingEventId = null}>Cancel</button>
+                </form>
+            {/if}
         </article>
     {/each}
 {/if}
 
-{#if $currentUser.role === 'admin' || $currentUser.role ==='coach'}
+{#if $currentUser.role === 'admin' || $currentUser.role === 'coach'}
+    <h2 class="event-create">Create an event</h2>
 
-<h2 class="event-create">Create an event</h2>
     <form onsubmit={handleCreateEvent}>
         <label for="event-title">Title</label>
         <input
@@ -114,8 +196,7 @@
         />
 
         <label for="event-type">Type</label>
-        <select
-            id="event-type" bind:value={type} required>
+        <select id="event-type" bind:value={type} required>
             <option value="training">Training</option>
             <option value="match">Match</option>
         </select>

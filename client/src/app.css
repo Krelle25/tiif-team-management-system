@@ -1,3 +1,27 @@
+html,
+body,
+#app {
+    min-height: 100%;
+}
+
+body {
+    margin: 0;
+}
+
+#app {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.page-content {
+    flex: 1;
+    width: 100%;
+    max-width: 2400px;
+    margin: 0 auto;
+    padding: 2rem 3rem;
+}
+
 .auth-page {
 	min-height: 100vh;
 	display: grid;
@@ -87,4 +111,33 @@
     display: flex;
     align-items: center;
     gap: 0.75rem;
+}
+
+
+.pitch {
+    background: green;
+    border-radius: 16px;
+    padding: 2rem;
+    margin-top: 2rem;
+    display: flex;
+    flex-direction: column;
+	gap: 3rem;
+}
+
+.row {
+	display: flex;
+    justify-content: center;
+    gap: 2rem;
+}
+
+.player-card {
+	background: white;
+    padding: 1rem;
+    border-radius: 12px;
+    min-width: 100px;
+    text-align: center;
+}
+
+.goalkeeper {
+    margin-top: 2rem;
 }

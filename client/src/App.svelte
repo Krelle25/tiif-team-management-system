@@ -1,5 +1,7 @@
 <script>
     import './app.css';
+
+    import { Router, Route } from "svelte-routing";
     import { onMount } from 'svelte';
     import { Toaster } from 'svelte-5-french-toast';
 
@@ -9,23 +11,15 @@
     import Match from './pages/Match.svelte';
     import PostBoard from './pages/PostBoard.svelte';
     import Admin from './pages/Admin.svelte';
+    import Profile from './pages/Profile.svelte';
 
-    import { getUser } from './util/fetchApi.js';
+    import Footer from './components/Footer.svelte';
+    import { getUser } from './util/api/authApi.js';
     import { currentUser } from './stores/authStore.js';
 
     let loading = $state(true);
-    let path = $state(window.location.pathname);
-
-    function navigate(to) {
-        history.pushState({}, '', to);
-        path = to;
-    }
 
     onMount(async () => {
-        window.addEventListener('popstate', () => {
-            path = window.location.pathname;
-        });
-
         try {
             const data = await getUser();
             currentUser.set(data.user);
@@ -44,17 +38,37 @@
 {:else if !$currentUser}
     <Login />
 {:else}
-    {#if path === '/dashboard' || path === '/'}
-        <Dashboard {navigate} />
-    {:else if path === '/events'}
-        <Events {navigate} />
-    {:else if path === '/match'}
-        <Match {navigate} />
-    {:else if path === '/posts'}
-        <PostBoard {navigate} />
-    {:else if path === '/admin'}
-        <Admin {navigate} />
-    {:else}
-        <Dashboard {navigate} />
-    {/if}
+    <Router>
+        <div class="page-content">
+            <Route path="/">
+                <Dashboard />
+            </Route>
+
+            <Route path="/dashboard">
+                <Dashboard />
+            </Route>
+
+            <Route path="/events">
+                <Events />
+            </Route>
+
+            <Route path="/match">
+                <Match />
+            </Route>
+
+            <Route path="/posts">
+                <PostBoard />
+            </Route>
+
+            <Route path="/admin">
+                <Admin />
+            </Route>
+
+            <Route path="/profile">
+                <Profile />
+            </Route>
+        </div>
+
+        <Footer />
+    </Router>
 {/if}
