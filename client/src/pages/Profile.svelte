@@ -37,3 +37,27 @@
         </p>
     </section>
 {/if}
+
+
+<style>
+    section {
+        max-width: 520px;
+        background: var(--surface);
+        border-radius: 16px;
+        padding: 1.5rem;
+        box-shadow: var(--shadow);
+        border-top: 5px solid var(--primary);
+    }
+
+    p {
+        margin: 0.8rem 0;
+    }
+
+    h1 {
+        color: var(--primary);
+    }
+
+    strong {
+        color: var(--primary);
+    }
+</style>

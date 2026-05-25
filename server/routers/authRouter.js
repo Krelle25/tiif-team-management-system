@@ -1,8 +1,8 @@
 import { Router } from 'express';
 import pool from '../config/postgresql.js';
 import { comparePassword, hashPassword } from '../util/passwordUtil.js';
-import { compare } from 'bcrypt';
 import { isAuthenticated } from '../middleware/authMiddleware.js';
+import { sendFakeMail } from '../util/fakeMailUtil.js';
 
 const router = Router();
 
@@ -62,13 +62,20 @@ router.post("/signup", async (req, res) => {
         // create session
         req.session.user = result.rows[0];
 
+        const emailResult = await sendFakeMail(
+            cleanEmail,
+            'Welcome to TIIF Matchday',
+            'Your account has been created.',
+            '<h1>Welcome to TIIF Matchday</h1>'
+        );
+
         res.status(201).json({
-            message: "User created",
+            message: "User created successfully",
+            emailPreview: emailResult.preview,
             user: result.rows[0]
         });
 
-    } catch (err) {
-        console.error(err);
+    } catch (error) {
         res.status(500).json({
             message: "Server error"
         });
@@ -120,8 +127,7 @@ router.post("/login", async (req, res) => {
             user: req.session.user
         });
 
-    } catch (err) {
-        console.error(err);
+    } catch (error) {
         res.status(500).json({
             message: "Server error"
         });

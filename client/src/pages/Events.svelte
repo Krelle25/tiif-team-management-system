@@ -212,3 +212,43 @@
         <button type="submit">Create event</button>
     </form>
 {/if}
+
+
+<style>
+    h1,
+    .event-create {
+        color: var(--primary);
+    }
+
+    article {
+        display: grid;
+        gap: 0.6rem;
+    }
+
+    article h2 {
+        margin: 0;
+        color: var(--primary);
+    }
+
+    article p {
+        margin: 0;
+    }
+
+    article button {
+        width: fit-content;
+        margin-right: 0.5rem;
+    }
+
+    form {
+        max-width: 520px;
+        background: var(--surface);
+        border-radius: 14px;
+        padding: 1.25rem;
+        box-shadow: var(--shadow);
+    }
+
+    label {
+        font-weight: 700;
+        color: var(--primary);
+    }
+</style>

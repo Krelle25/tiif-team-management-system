@@ -30,7 +30,6 @@ router.get("/:id/lineup", async (req, res) => {
 
         res.json(result.rows);
     } catch (error) {
-        console.log(error);
 
         res.status(500).json({
             message: "Server error"
@@ -102,7 +101,6 @@ router.post("/:id/lineup", isAuthenticated, hasRole ("coach", "admin"), async (r
 
         res.status(201).json(result.rows[0]);
     } catch (error) {
-        console.log(error);
 
         res.status(500).json({
             message: "Server error"

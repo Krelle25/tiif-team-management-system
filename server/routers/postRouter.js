@@ -66,7 +66,6 @@ router.post("/", isAuthenticated, hasRole ("coach", "admin"), async (req, res) =
 
         res.status(201).json(newPost);
     } catch (error) {
-        console.log(error);
         res.status(500).json({
             message: "Server error"
         });
@@ -104,8 +103,6 @@ router.post("/:id/comments", isAuthenticated, async (req, res) => {
 
         res.status(201).json(newComment);
     } catch (error) {
-        console.log(error);
-
         res.status(500).json({
             message: "Server error"
         });
@@ -139,7 +136,6 @@ router.patch("/:id", isAuthenticated, hasRole ("coach", "admin"), async (req, re
 
         res.json(updatedPost);
     } catch (error) {
-        console.log(error);
         res.status(500).json({
             message: "Server error"
         });
@@ -161,7 +157,6 @@ router.delete("/:id", isAuthenticated, hasRole("coach", "admin"), async (req, re
             message: "Post deleted"
         });
     } catch (error) {
-        console.log(error);
         res.status(500).json({
             message: "Server error"
         });

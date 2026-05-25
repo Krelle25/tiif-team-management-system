@@ -91,7 +91,14 @@
                 content: editContent
             });
 
-            posts = posts.map((post) => post.id === editingPostId ? updatedPost : post);
+            posts = posts.map((post) =>
+                post.id === editingPostId ?
+                {
+                    ...updatedPost,
+                    comments: post.comments
+                }
+                : post
+            );
 
             editingPostId = null;
 
@@ -209,3 +216,57 @@
         <button type="submit">Create post</button>
     </form>
 {/if}
+
+
+<style>
+    h1,
+    .post-create {
+        color: var(--primary);
+    }
+
+    article {
+        display: grid;
+        gap: 0.75rem;
+    }
+
+    article h2 {
+        margin: 0;
+        color: var(--primary);
+    }
+
+    article p {
+        margin: 0;
+    }
+
+    small {
+        display: block;
+        background: var(--background);
+        border-left: 3px solid var(--primary);
+        padding: 0.55rem 0.75rem;
+        border-radius: 8px;
+        margin: 0.35rem 0;
+    }
+
+    article > button,
+    article form button {
+        width: fit-content;
+        margin-right: 0.5rem;
+    }
+
+    article > input {
+        margin-top: 0.5rem;
+    }
+
+    form {
+        max-width: 560px;
+        background: var(--surface);
+        border-radius: 14px;
+        padding: 1.25rem;
+        box-shadow: var(--shadow);
+    }
+
+    label {
+        font-weight: 700;
+        color: var(--primary);
+    }
+</style>

@@ -1,6 +1,7 @@
 <script>
 	import { login, signup } from '../util/api/authApi.js';
 	import { currentUser } from '../stores/authStore.js';
+	import { navigate } from 'svelte-routing';
 	import toast from 'svelte-5-french-toast';
 
 	let isFlipped = $state(false);
@@ -23,8 +24,7 @@
 
 			toast.success("Logged in successfully");
 
-			history.pushState({}, '', '/dashboard');
-			window.dispatchEvent(new PopStateEvent('popstate'));
+			navigate('/dashboard');
 
 			loginEmail = '';
 			loginPassword = '';
@@ -149,3 +149,50 @@
 		</div>
 	</div>
 </div>
+
+<style>
+	.auth-page {
+		min-height: 100vh;
+		display: grid;
+		place-items: center;
+		padding: 1rem;
+	}
+	
+	.flip-card {
+		width: 100%;
+		max-width: 420px;
+		perspective: 1000px;
+	}
+
+	.flip-card-inner {
+		position: relative;
+		width: 100%;
+		min-height: 520px;
+		transform-style: preserve-3d;
+		transition: transform 0.5s ease;
+	}
+
+	.flip-card-inner.flipped {
+		transform: rotateY(180deg);
+	}
+
+	.flip-card-face {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		-webkit-backface-visibility: hidden;
+		backface-visibility: hidden;
+	}
+
+	.flip-card-back {
+		transform: rotateY(180deg);
+	}
+
+	.flip-card-face > article {
+		margin: 0;
+	}
+
+	.auth-footer {
+		margin-top: 1rem;
+	}
+</style>

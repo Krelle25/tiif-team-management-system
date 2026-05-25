@@ -74,3 +74,51 @@
         </table>
     {/if}
 {/if}
+
+
+<style>
+    h1 {
+        margin-bottom: 1.5rem;
+        color: var(--primary);
+    }
+
+    table {
+        margin-top: 1rem;
+        background: var(--surface);
+        border-radius: 14px;
+        overflow: hidden;
+        box-shadow: var(--shadow);
+    }
+
+    th {
+        background: var(--primary);
+        color: white;
+        font-weight: 700;
+    }
+
+    td,
+    th {
+        padding: 0.9rem 1rem;
+        border-bottom: 1px solid var(--border-light);
+        font-size: 0.95rem;
+    }
+
+    tr:last-child td {
+        border-bottom: none;
+    }
+    
+    tr:hover td {
+        background: var(--surface-raised);
+    }
+
+    select {
+        max-width: 180px;
+    }
+
+    p {
+        background: var(--surface);
+        padding: 1rem;
+        border-radius: 12px;
+        box-shadow: var(--shadow);
+    }
+</style>

@@ -45,7 +45,6 @@ router.post("/", isAuthenticated, hasRole ("coach", "admin"), async (req, res) =
 
         res.status(201).json(result.rows[0]);
     } catch (error) {
-        console.log(error);
         res.status(500).json({
             message: "Server error"
         });
@@ -69,7 +68,6 @@ router.post("/:id/attend", isAuthenticated, async (req, res) => {
             message: "Attendace registered"
         });
     } catch (error) {
-        console.log(error);
         res.status(500).json({
             message: "Server error"
         });
@@ -100,7 +98,6 @@ router.patch("/:id", isAuthenticated, hasRole("coach", "admin"), async (req, res
 
         res.json(result.rows[0]);
     } catch (error) {
-        console.log(error);
         res.status(500).json({
             message: "Server error"
         });
@@ -121,7 +118,6 @@ router.delete("/:id", isAuthenticated, hasRole("coach", "admin"), async (req, re
             message: "Event deleted"
         });
     } catch (error) {
-        console.log(error);
         res.status(500).json({
             message: "Server error"
         });

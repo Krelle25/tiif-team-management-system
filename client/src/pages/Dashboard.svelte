@@ -40,7 +40,7 @@
     </section>
 
     <section class="socials">
-        <h2>Follow TIIF</h2>
+        <h2>Follow TIIF on Social Media</h2>
 
         <a href="https://www.instagram.com/tiif_fodbold/" target="_blank">
             Instagram
@@ -51,3 +51,80 @@
         </a>
     </section>
 </main>
+
+
+<style>
+    .dashboard {
+        display: grid;
+        gap: 1.5rem;
+    }
+
+    .hero {
+        background: var(--primary);
+        color: white;
+        border-radius: 18px;
+        padding: 2rem;
+        box-shadow: var(--shadow);
+    }
+
+    .hero h1 {
+        margin: 0 0 0.5rem;
+        font-size: 2rem;
+    }
+
+    .hero p {
+        margin: 0;
+        max-width: 650px;
+        color: rgba(255, 255, 255, 0.9);
+    }
+
+    .cards {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 1rem;
+    }
+
+    .card {
+        display: grid;
+        gap: 0.75rem;
+    }
+
+    .card h2 {
+        margin: 0;
+        color: var(--primary);
+    }
+
+    .card p {
+        margin: 0;
+        color: var(--muted);
+    }
+
+    .card button {
+        width: fit-content;
+        margin-top: 0.5rem;
+    }
+
+    .socials {
+        background: var(--surface);
+        border-radius: 14px;
+        padding: 1.25rem;
+        box-shadow: var(--shadow);
+    }
+
+    .socials h2 {
+        margin-top: 0;
+        color: var(--primary);
+    }
+
+    .socials a {
+        display: inline-block;
+        margin-right: 1rem;
+        color: var(--primary);
+        font-weight: 700;
+        text-decoration: none;
+    }
+
+    .socials a:hover {
+        text-decoration: underline;
+    }
+</style>
