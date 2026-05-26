@@ -8,7 +8,7 @@
         try {
             await logout();
             currentUser.set(null);
-            toast.success("Logged out succesfully");
+            toast.success("Logged out successfully");
             navigate('/');
         } catch (error) {
             toast.error(error.message || "Logout failed");

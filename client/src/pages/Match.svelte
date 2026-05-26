@@ -19,7 +19,7 @@
         try {
             matches = await getMatches();
         } catch (error) {
-            toast.error(error.message || "Could not load macthes");
+            toast.error(error.message || "Could not load matches");
         }
     });
 

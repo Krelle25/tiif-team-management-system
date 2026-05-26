@@ -65,7 +65,7 @@ router.post("/:id/attend", isAuthenticated, async (req, res) => {
         );
 
         res.json({
-            message: "Attendace registered"
+            message: "Attendance registered"
         });
     } catch (error) {
         res.status(500).json({
