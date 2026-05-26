@@ -88,7 +88,7 @@
 
             toast.success("Event updated");
         } catch (error) {
-            console.log(error.message || "Could not update event");
+            toast.error(error.message || "Could not update event");
         }
     }
 

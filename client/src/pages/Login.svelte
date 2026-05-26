@@ -55,7 +55,7 @@
 	}
 
 	async function handleLoginSubmit(event) {
-		event.preventDefault();
+		event.preventDefault(); // prevents the page from refreshing when the form is submitted
 		await handleLogin();
 	}
 
@@ -151,19 +151,22 @@
 </div>
 
 <style>
-	.auth-page {
+/* centers the login card */
+	.auth-page { 
 		min-height: 100vh;
 		display: grid;
 		place-items: center;
 		padding: 1rem;
 	}
 	
+/* the outer container for the 3D flip effect */
 	.flip-card {
 		width: 100%;
 		max-width: 420px;
 		perspective: 1000px;
 	}
 
+/* handles the flip animation (login --> signup --> login) */
 	.flip-card-inner {
 		position: relative;
 		width: 100%;
@@ -172,10 +175,12 @@
 		transition: transform 0.5s ease;
 	}
 
+/* rotates the card when switching */
 	.flip-card-inner.flipped {
 		transform: rotateY(180deg);
 	}
 
+/* styling for both sides of the card */
 	.flip-card-face {
 		position: absolute;
 		inset: 0;
@@ -184,14 +189,17 @@
 		backface-visibility: hidden;
 	}
 
+/* rotates the signup side so it appears after flipping */
 	.flip-card-back {
 		transform: rotateY(180deg);
 	}
 
+/* removes default spacing from article */
 	.flip-card-face > article {
 		margin: 0;
 	}
 
+/* adds spacing above the footer */
 	.auth-footer {
 		margin-top: 1rem;
 	}

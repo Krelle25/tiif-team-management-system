@@ -1,21 +1,21 @@
 INSERT INTO users (username, email, password, role)
 VALUES
-('Krelle25', 'admin@test.com', '$2a$10$N9qo8uLOickgx2ZMRZoMye.IjZAgcfl7p92ldGxad68LJZdL17lhWy', 'admin'),
-('Coach', 'coach@test.com', '$2a$10$N9qo8uLOickgx2ZMRZoMye.IjZAgcfl7p92ldGxad68LJZdL17lhWy', 'coach'),
-('Bab', 'bab@test.com', '$2a$10$N9qo8uLOickgx2ZMRZoMye.IjZAgcfl7p92ldGxad68LJZdL17lhWy', 'player'),
-('Asger', 'asger@test.com', '$2a$10$N9qo8uLOickgx2ZMRZoMye.IjZAgcfl7p92ldGxad68LJZdL17lhWy', 'player'),
-('Oliver', 'oliver@test.com', '$2a$10$N9qo8uLOickgx2ZMRZoMye.IjZAgcfl7p92ldGxad68LJZdL17lhWy', 'player'),
-('Stefan', 'stefan@test.com', '$2a$10$N9qo8uLOickgx2ZMRZoMye.IjZAgcfl7p92ldGxad68LJZdL17lhWy', 'player'),
-('Danni', 'danni@test.com', '$2a$10$N9qo8uLOickgx2ZMRZoMye.IjZAgcfl7p92ldGxad68LJZdL17lhWy', 'player'),
-('Nicas', 'nicas@test.com', '$2a$10$N9qo8uLOickgx2ZMRZoMye.IjZAgcfl7p92ldGxad68LJZdL17lhWy', 'player'),
-('Phillip', 'phillip@test.com', '$2a$10$N9qo8uLOickgx2ZMRZoMye.IjZAgcfl7p92ldGxad68LJZdL17lhWy', 'player'),
-('Skou', 'skou@test.com', '$2a$10$N9qo8uLOickgx2ZMRZoMye.IjZAgcfl7p92ldGxad68LJZdL17lhWy', 'player'),
-('Mads', 'mads@test.com', '$2a$10$N9qo8uLOickgx2ZMRZoMye.IjZAgcfl7p92ldGxad68LJZdL17lhWy', 'player'),
-('Krelle', 'krelle@test.com', '$2a$10$N9qo8uLOickgx2ZMRZoMye.IjZAgcfl7p92ldGxad68LJZdL17lhWy', 'player'),
-('Lukas', 'lukas@test.com', '$2a$10$N9qo8uLOickgx2ZMRZoMye.IjZAgcfl7p92ldGxad68LJZdL17lhWy', 'player'),
-('Robin', 'robin@test.com', '$2a$10$N9qo8uLOickgx2ZMRZoMye.IjZAgcfl7p92ldGxad68LJZdL17lhWy', 'player'),
-('Casper Hansen', 'casper@test.com', '$2a$10$N9qo8uLOickgx2ZMRZoMye.IjZAgcfl7p92ldGxad68LJZdL17lhWy', 'player'),
-('Alex', 'alex@test.com', '$2a$10$N9qo8uLOickgx2ZMRZoMye.IjZAgcfl7p92ldGxad68LJZdL17lhWy', 'player');
+('Krelle25', 'kmeyersteffensen@gmail.com', '$2b$10$MC1fTazmBHV8YbCgP0C3oOYAeAt.Ci.xerVLiLHICLhz8pP3U3jMC', 'admin'),
+('Coach', 'coach@test.com', '$2b$10$MC1fTazmBHV8YbCgP0C3oOYAeAt.Ci.xerVLiLHICLhz8pP3U3jMC', 'coach'),
+('Bab', 'bab@test.com', '$2b$10$MC1fTazmBHV8YbCgP0C3oOYAeAt.Ci.xerVLiLHICLhz8pP3U3jMC', 'player'),
+('Asger', 'asger@test.com', '$2b$10$MC1fTazmBHV8YbCgP0C3oOYAeAt.Ci.xerVLiLHICLhz8pP3U3jMC', 'player'),
+('Oliver', 'oliver@test.com', '$2b$10$MC1fTazmBHV8YbCgP0C3oOYAeAt.Ci.xerVLiLHICLhz8pP3U3jMC', 'player'),
+('Stefan', 'stefan@test.com', '$2b$10$MC1fTazmBHV8YbCgP0C3oOYAeAt.Ci.xerVLiLHICLhz8pP3U3jMC', 'player'),
+('Danni', 'danni@test.com', '$2b$10$MC1fTazmBHV8YbCgP0C3oOYAeAt.Ci.xerVLiLHICLhz8pP3U3jMC', 'player'),
+('Nicas', 'nicas@test.com', '$2b$10$MC1fTazmBHV8YbCgP0C3oOYAeAt.Ci.xerVLiLHICLhz8pP3U3jMC', 'player'),
+('Phillip', 'phillip@test.com', '$2b$10$MC1fTazmBHV8YbCgP0C3oOYAeAt.Ci.xerVLiLHICLhz8pP3U3jMC', 'player'),
+('Skou', 'skou@test.com', '$2b$10$MC1fTazmBHV8YbCgP0C3oOYAeAt.Ci.xerVLiLHICLhz8pP3U3jMC', 'player'),
+('Mads', 'mads@test.com', '$2b$10$MC1fTazmBHV8YbCgP0C3oOYAeAt.Ci.xerVLiLHICLhz8pP3U3jMC', 'player'),
+('Krelle', 'krelle@test.com', '$2b$10$MC1fTazmBHV8YbCgP0C3oOYAeAt.Ci.xerVLiLHICLhz8pP3U3jMC', 'player'),
+('Lukas', 'lukas@test.com', '$2b$10$MC1fTazmBHV8YbCgP0C3oOYAeAt.Ci.xerVLiLHICLhz8pP3U3jMC', 'player'),
+('Robin', 'robin@test.com', '$2b$10$MC1fTazmBHV8YbCgP0C3oOYAeAt.Ci.xerVLiLHICLhz8pP3U3jMC', 'player'),
+('Casper Hansen', 'casper@test.com', '$2b$10$MC1fTazmBHV8YbCgP0C3oOYAeAt.Ci.xerVLiLHICLhz8pP3U3jMC', 'player'),
+('Alex', 'alex@test.com', '$2b$10$MC1fTazmBHV8YbCgP0C3oOYAeAt.Ci.xerVLiLHICLhz8pP3U3jMC', 'player');
 
 
 INSERT INTO events (title, description, type, event_date, created_by)

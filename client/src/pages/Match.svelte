@@ -51,7 +51,7 @@
 
             toast.success("Lineup updated");
         } catch (error) {
-            console.log(error.message || "Could not update lineup")
+            toast.error(error.message || "Could not update lineup")
         }
     }
 </script>

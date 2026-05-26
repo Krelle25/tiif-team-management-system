@@ -7,6 +7,7 @@
 
     let users = $state([]);
 
+    // runs when the component is loaded in the browser
     onMount(async () => {
         try {
             users = await getUsers();
