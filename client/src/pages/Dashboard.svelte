@@ -26,7 +26,7 @@
 <main class="dashboard">
     <section class="hero">
         <h1>Dashboard</h1>
-         <p>Welcome to 'TIIF Matchday' for events, matchday squads and team updates.</p>
+        <p>Welcome to 'TIIF Matchday' for events, matchday squads and team updates.</p>
     </section>
 
      <section class="cards">
