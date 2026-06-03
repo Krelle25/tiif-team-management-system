@@ -28,7 +28,7 @@ CREATE TABLE event_attendance (
     id SERIAL PRIMARY KEY,
     user_id INTEGER REFERENCES users(id) ON DELETE CASCADE,
     event_id INTEGER REFERENCES events(id) ON DELETE CASCADE,
-    status TEXT NOT NULL DEFAULT 'attending',
+    status TEXT NOT NULL DEFAULT 'coming' CHECK (status in ('coming', 'not_coming')),
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     UNIQUE(user_id, event_id)
 );

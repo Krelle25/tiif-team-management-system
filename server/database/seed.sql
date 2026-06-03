@@ -25,8 +25,8 @@ VALUES
 ('vs DTU', 'Home match against DTU.', 'match', '2026-06-06 14:00:00', (SELECT id FROM users WHERE username = 'Coach'));
 
 
-INSERT INTO event_attendance (user_id, event_id)
-SELECT users.id, events.id
+INSERT INTO event_attendance (user_id, event_id, status)
+SELECT users.id, events.id, 'coming'
 FROM users, events
 WHERE events.title = 'vs Orient GI'
 AND users.username IN (
@@ -57,6 +57,14 @@ FROM (
 ) AS lineup(username, position, squad_role)
 JOIN users ON users.username = lineup.username
 JOIN events ON events.title = 'vs Orient GI';
+
+INSERT INTO event_attendance (user_id, event_id, status)
+SELECT users.id, events.id, 'not_coming'
+FROM users, events
+WHERE events.title = 'Wednesday Training'
+AND users.username IN (
+    'Robin', 'Casper Hansen', 'Alex'
+);
 
 
 INSERT INTO posts (title, content, created_by)

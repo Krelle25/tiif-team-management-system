@@ -1,9 +1,11 @@
 <script>
     import { onMount } from "svelte";
     import Navbar from "../components/Navbar.svelte";
-    import { getEvents, createEvent, attendEvent, updateEvent, deleteEvent } from '../util/api/eventApi.js';
+    import { getEvents, createEvent, updateAttendance, updateEvent, deleteEvent } from '../util/api/eventApi.js';
     import { currentUser } from "../stores/authStore.js";
     import toast from 'svelte-5-french-toast';
+
+    import { socket } from "../util/socket.js";
 
     let events = $state([]);
 
@@ -13,6 +15,16 @@
         } catch (error) {
             toast.error(error.message || "Could not load events")
         }
+
+        socket.on("attendance-updated", (updateEvent) => {
+            events = events.map((event) => 
+                event.id === updateEvent.id ? updateEvent : event
+            );
+        });
+
+        return () => {
+            socket.off("attendance-updated");
+        };
     });
 
     let title = $state('');
@@ -52,15 +64,19 @@
     }
 
     // handles events attendees
-    async function handleAttend(eventId) {
-        try {
-            await attendEvent(eventId);
-            events = await getEvents();
-            toast.success("Attendance registered");
-        } catch (error) {
-            toast.error(error.message || "Could not register attendance");
-        }
+    async function handleAttendance(eventId, status) {
+    try {
+        const result = await updateAttendance(eventId, status);
+
+        events = events.map((event) =>
+            event.id === result.event.id ? result.event : event
+        );
+
+        toast.success(result.message);
+    } catch (error) {
+        toast.error(error.message || "Could not update attendance");
     }
+}
 
     // pre-fills the edit form with existing event data
     function startEdit(event) {
@@ -124,9 +140,17 @@
                 })};
             </p>
 
-            <button onclick={() => handleAttend(event.id)}>Attend</button>
+            <button onclick={() => handleAttendance(event.id, "coming")}>
+                Coming
+            </button>
 
-            <p>{event.attendee_count} attending</p>
+            <button onclick={() => handleAttendance(event.id, "not_coming")}>
+                Not coming
+            </button>
+
+            <p>
+                {event.coming_count ?? 0} coming · {event.not_coming_count ?? 0} not coming
+            </p>
 
             {#if $currentUser.role === 'admin' || $currentUser.role === 'coach'}
                 <button onclick={() => startEdit(event)}>Edit</button>

@@ -11,9 +11,10 @@ export function createEvent(eventData) {
     });
 }
 
-export function attendEvent(eventId) {
-    return request(`/events/${eventId}/attend`, {
-        method: 'POST'
+export function updateAttendance(eventId, status) {
+    return request(`/events/${eventId}/attendance`, {
+        method: 'POST',
+        body: JSON.stringify({ status })
     });
 }
 

@@ -5,7 +5,7 @@ import { hasRole } from "../middleware/roleMiddleware.js";
 
 const router = Router();
 
-router.get("/", async (req, res) => {
+router.get("/", isAuthenticated, async (req, res) => {
     const result = await pool.query(
         `SELECT * FROM events
         WHERE type = 'match'
@@ -15,7 +15,7 @@ router.get("/", async (req, res) => {
     res.json(result.rows);
 });
 
-router.get("/:id/lineup", async (req, res) => {
+router.get("/:id/lineup", isAuthenticated, async (req, res) => {
     try {
         const eventId = req.params.id;
 

@@ -6,17 +6,24 @@ import { hasRole } from "../middleware/roleMiddleware.js";
 const router = Router();
 
 router.get("/", isAuthenticated, async (req, res) => {
-    const result = await pool.query(
-        `SELECT events.*,
-         COUNT(event_attendance.id) AS attendee_count
-         FROM events
-         LEFT JOIN event_attendance
-         ON events.id = event_attendance.event_id
-         GROUP BY events.id
-         ORDER BY event_date ASC`
-    );
+    try {
+        const result = await pool.query(
+            `SELECT events.*,
+             COUNT(CASE WHEN event_attendance.status = 'coming' THEN 1 END)::int AS coming_count,
+             COUNT(CASE WHEN event_attendance.status = 'not_coming' THEN 1 END)::int AS not_coming_count
+             FROM events
+             LEFT JOIN event_attendance
+             ON events.id = event_attendance.event_id
+             GROUP BY events.id
+             ORDER BY events.event_date ASC`
+        );
 
-    res.json(result.rows);
+        res.json(result.rows);
+    } catch (error) {
+        res.status(500).json({
+            message: "Server error"
+        });
+    }
 });
 
 router.post("/", isAuthenticated, hasRole ("coach", "admin"), async (req, res) => {
@@ -51,21 +58,49 @@ router.post("/", isAuthenticated, hasRole ("coach", "admin"), async (req, res) =
     }
 });
 
-router.post("/:id/attend", isAuthenticated, async (req, res) => {
+router.post("/:id/attendance", isAuthenticated, async (req, res) => {
     try {
         const eventId = req.params.id;
         const userId = req.session.user.id;
+        const { status } = req.body;
+
+        if (!["coming", "not_coming"].includes(status)) {
+            return res.status(400).json({
+                message: "Invalid attendance status"
+            });
+        }
 
         await pool.query(
             `INSERT INTO event_attendance
-             (user_id, event_id)
-             VALUES ($1, $2)
-             ON CONFLICT (user_id, event_id) DO NOTHING`, // same user cannot attend same event twice 
-            [userId, eventId]
+             (user_id, event_id, status)
+             VALUES ($1, $2, $3)
+             ON CONFLICT (user_id, event_id)
+             DO UPDATE SET status = EXCLUDED.status`,
+            [userId, eventId, status]
         );
 
+        const updatedEventResult = await pool.query(
+            `SELECT events.*,
+             COUNT(CASE WHEN event_attendance.status = 'coming' THEN 1 END)::int AS coming_count,
+             COUNT(CASE WHEN event_attendance.status = 'not_coming' THEN 1 END)::int AS not_coming_count
+             FROM events
+             LEFT JOIN event_attendance
+             ON events.id = event_attendance.event_id
+             WHERE events.id = $1
+             GROUP BY events.id`,
+            [eventId]
+        );
+
+        const updatedEvent = updatedEventResult.rows[0];
+
+        const io = req.app.get("io");
+        io.emit("attendance-updated", updatedEvent);
+
         res.json({
-            message: "Attendance registered"
+            message: status === "coming"
+                ? "Marked as coming"
+                : "Marked as not coming",
+            event: updatedEvent
         });
     } catch (error) {
         res.status(500).json({
