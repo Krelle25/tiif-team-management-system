@@ -5,5 +5,5 @@ export function isAuthenticated (req, res, next) {
         });
     }
 
-    next();
+    next(); // if logged in, request goes to route
 }

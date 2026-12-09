@@ -55,7 +55,7 @@ router.post("/signup", async (req, res) => {
                 cleanUsername,
                 cleanEmail,
                 hashed,
-                'player'
+            'player'
             ]
         );
 

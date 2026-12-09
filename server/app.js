@@ -15,11 +15,13 @@ import profileRouter from './routers/profileRouter.js';
 
 const app = express();
 
+// allows frontend to call backend from a different origin (CLIENT_URL)
 app.use(cors({
     origin: process.env.CLIENT_URL,
     credentials: true
 }));
 
+// configures session-based authentication
 const sessionMiddleware = session({
     secret: process.env.SESSION_SECRET,
     resave: false,
@@ -29,9 +31,13 @@ const sessionMiddleware = session({
     }
 });
 
+// makes req.session avaliable
 app.use(sessionMiddleware);
 
+// security
 app.use(helmet());
+
+// parses JSON data sent from client, and makes it available as req.body
 app.use(express.json());
 
 const generalLimiter = rateLimit({

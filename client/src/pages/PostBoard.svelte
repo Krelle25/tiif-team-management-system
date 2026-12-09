@@ -229,13 +229,13 @@
         gap: 0.75rem;
     }
 
-    article h2 {
-        margin: 0;
-        color: var(--primary);
-    }
-
+    article h2,
     article p {
         margin: 0;
+    }
+
+    article h2 {
+        color: var(--primary);
     }
 
     small {
@@ -259,14 +259,5 @@
 
     form {
         max-width: 560px;
-        background: var(--surface);
-        border-radius: 14px;
-        padding: 1.25rem;
-        box-shadow: var(--shadow);
-    }
-
-    label {
-        font-weight: 700;
-        color: var(--primary);
-    }
+        }
 </style>

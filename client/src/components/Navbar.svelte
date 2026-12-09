@@ -17,7 +17,7 @@
 </script>
 
 <nav class="navbar">
-    <button class="brand" onclick={() => navigate("/dashboard")}>
+    <button class="logo" onclick={() => navigate("/dashboard")}>
         <img src="/tiif_logo.jpg" alt="TIIF Logo" />
         <span>TIIF Matchday</span>
     </button>
@@ -55,7 +55,7 @@
         margin-bottom: 1.5rem;
     }
     
-    .brand {
+    .logo {
         display: flex;
         align-items: center;
         gap: 0.75rem;
@@ -73,13 +73,13 @@
         transform: none;
     }
 
-    .brand:hover {
+    .logo:hover {
         background: none;
         box-shadow: none;
         transform: none;
     }
 
-    .brand img {
+    .logo img {
         width: 42px;
         height: 42px;
         object-fit: contain;

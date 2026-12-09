@@ -16,12 +16,14 @@
             toast.error(error.message || "Could not load events")
         }
 
-        socket.on("attendance-updated", (updateEvent) => {
+        // receives "attendance-updated", maps over the events array, and replaces only the event that matches the id
+        socket.on("attendance-updated", (updatedEvent) => {
             events = events.map((event) => 
-                event.id === updateEvent.id ? updateEvent : event
+                event.id === updatedEvent.id ? updatedEvent : event
             );
         });
 
+        // cleanup - prevents multiple sockets listening
         return () => {
             socket.off("attendance-updated");
         };
@@ -63,15 +65,17 @@
         }
     }
 
-    // handles events attendees
+    // handles events attendees (coming / not_coming)
     async function handleAttendance(eventId, status) {
     try {
         const result = await updateAttendance(eventId, status);
 
+        // replaces old array with new array 
         events = events.map((event) =>
             event.id === result.event.id ? result.event : event
         );
 
+        // message from backend
         toast.success(result.message);
     } catch (error) {
         toast.error(error.message || "Could not update attendance");
@@ -148,8 +152,8 @@
                 Not coming
             </button>
 
-            <p>
-                {event.coming_count ?? 0} coming · {event.not_coming_count ?? 0} not coming
+            <p> 
+                {event.coming_count ?? 0} coming · {event.not_coming_count ?? 0} not coming <!-- nullish operator -->
             </p>
 
             {#if $currentUser.role === 'admin' || $currentUser.role === 'coach'}
@@ -249,13 +253,13 @@
         gap: 0.6rem;
     }
 
-    article h2 {
-        margin: 0;
-        color: var(--primary);
-    }
-
+    article h2,
     article p {
         margin: 0;
+    }
+
+    article h2 {
+        color: var(--primary);
     }
 
     article button {
@@ -265,14 +269,5 @@
 
     form {
         max-width: 520px;
-        background: var(--surface);
-        border-radius: 14px;
-        padding: 1.25rem;
-        box-shadow: var(--shadow);
-    }
-
-    label {
-        font-weight: 700;
-        color: var(--primary);
-    }
+        }
 </style>

@@ -70,15 +70,17 @@ router.post("/:id/attendance", isAuthenticated, async (req, res) => {
             });
         }
 
+        // insert or updates the new status
         await pool.query(
             `INSERT INTO event_attendance
              (user_id, event_id, status)
              VALUES ($1, $2, $3)
              ON CONFLICT (user_id, event_id)
-             DO UPDATE SET status = EXCLUDED.status`,
+             DO UPDATE SET status = EXCLUDED.status`, // ON CONFLICT = one answer per event 
             [userId, eventId, status]
         );
 
+        // updated event
         const updatedEventResult = await pool.query(
             `SELECT events.*,
              COUNT(CASE WHEN event_attendance.status = 'coming' THEN 1 END)::int AS coming_count,
@@ -91,9 +93,11 @@ router.post("/:id/attendance", isAuthenticated, async (req, res) => {
             [eventId]
         );
 
+        // sends the socket event
         const updatedEvent = updatedEventResult.rows[0];
 
         const io = req.app.get("io");
+        // sends to all connected users
         io.emit("attendance-updated", updatedEvent);
 
         res.json({
